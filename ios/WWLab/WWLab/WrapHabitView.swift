@@ -67,11 +67,13 @@ struct WrapHabitView: View {
                 // Highlight walks Monday → Friday, then lands on Saturday.
                 for day in 0..<saturday {
                     sweep = day
+                    WrapSound.shared.play(.tick, volume: min(1, 0.6 + Float(day) * 0.08)) // steps get a little louder towards Saturday
                     try? await Task.sleep(for: .seconds(0.16))
                 }
                 sweep = nil
             }
             saturdayLit = true
+            WrapSound.shared.play(.ding)
             try? await Task.sleep(for: .seconds(0.2))
             landed = true
         }

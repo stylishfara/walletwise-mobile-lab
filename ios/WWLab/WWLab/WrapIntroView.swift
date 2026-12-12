@@ -48,6 +48,7 @@ struct WrapIntroView: View {
             }
         }
         .task { shown = true }
+        .soundCue(.shimmer, at: 0.25) // logo and 2026 WRAP rise
     }
 
     /// Figma fill: #4B27E9 → #999999, with a faint tiled W pattern across the top.

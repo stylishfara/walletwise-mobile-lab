@@ -48,6 +48,8 @@ struct WrapMoneyMovedView: View {
         }
         .contentShape(Rectangle())
         .onTapGesture(perform: onNext)
+        .soundCue(.pop, at: 0.3, volume: 0.7) // In bar
+        .soundCue(.pop, at: 0.5, volume: 0.6) // Out bar
         .task { shown = true }
     }
 

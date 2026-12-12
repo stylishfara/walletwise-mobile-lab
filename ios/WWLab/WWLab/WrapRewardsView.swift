@@ -61,6 +61,7 @@ struct WrapRewardsView: View {
         }
         .contentShape(Rectangle())
         .onTapGesture(perform: onNext)
+        .soundCue(.ignite, at: 0.05) // flame ignites
         .task {
             shown = true
             if reduceMotion {

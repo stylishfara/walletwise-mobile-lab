@@ -66,6 +66,11 @@ struct WrapFlow: View {
                         .at(20, 48, 350, 3)
                 }
                 .allowsHitTesting(false)
+
+                // Mute button, top right, level with the close button.
+                FigmaCanvas {
+                    WrapSoundToggle().at(336, 48 + wrapChromeDrop, 44, 44)
+                }
             }
             .frame(width: geo.size.width, height: geo.size.height)
             // Simultaneous, so taps and the Summary card's sideways flip keep working.
@@ -73,6 +78,11 @@ struct WrapFlow: View {
         }
         .background(Color(hex: 0x311471).ignoresSafeArea()) // shows behind a screen while it slides
         .sensoryFeedback(.selection, trigger: step)
+        .onAppear {
+            WrapSound.shared.prepare()
+            WrapSound.shared.startBed()
+        }
+        .onDisappear { WrapSound.shared.stop() }
         .preferredColorScheme(.dark)
     }
 
@@ -132,6 +142,7 @@ struct WrapFlow: View {
 
     private func move(to target: WrapStep, forward isForward: Bool) {
         forward = isForward
+        WrapSound.shared.play(.swipe)
         withAnimation(.spring(response: 0.45, dampingFraction: 0.9)) {
             step = target
             dragY = 0

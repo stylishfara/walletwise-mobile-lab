@@ -53,6 +53,7 @@ struct WrapPlannerView: View {
         }
         .contentShape(Rectangle())
         .onTapGesture(perform: onNext)
+        .soundCue(.page, at: 0.4) // planner stands up
         .task {
             shown = true
             try? await Task.sleep(for: .seconds(1.1))

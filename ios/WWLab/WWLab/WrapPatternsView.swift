@@ -64,6 +64,7 @@ struct WrapPatternsView: View {
         }
         .contentShape(Rectangle())
         .onTapGesture(perform: onNext)
+        .soundCue(.night, at: 0.3) // moon rises
         .task {
             shown = true
             try? await Task.sleep(for: .seconds(1.2))

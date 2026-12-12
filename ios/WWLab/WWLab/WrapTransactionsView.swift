@@ -69,6 +69,7 @@ struct WrapTransactionsView: View {
         // Tapping anywhere else moves on too, like a story.
         .contentShape(Rectangle())
         .onTapGesture(perform: onNext)
+        .soundCue(.whoosh, at: 0.05) // plane swirls in
         .task {
             shown = true
             if reduceMotion {

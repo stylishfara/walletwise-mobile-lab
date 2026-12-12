@@ -86,6 +86,7 @@ struct WrapTopCategoryView: View {
         }
         .contentShape(Rectangle())
         .onTapGesture(perform: onNext)
+        .soundCue(.coins, at: 0.45) // coins land
         .task {
             shown = true
             try? await Task.sleep(for: .seconds(1.1))

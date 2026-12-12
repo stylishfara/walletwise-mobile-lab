@@ -38,10 +38,12 @@ All figures are placeholder data from the Figma frames.
   - `FigmaCanvas` and `.at()` place elements using Figma's 390 × 844 frame coordinates.
   - `.reveal()` runs entrance animations with Figma's easing.
   - Also here: glows, sparkles, the progress bar and the top bar.
+- `WrapSound.swift`: sound effects, music bed and the mute button.
 - `Theme.swift`: colours, fonts and font registration.
 - `Fonts/`: Inter and Unbounded (SIL Open Font License).
 - `Assets.xcassets`: illustrations and icons exported from Figma.
+- `Sounds/`: sound effects and music bed (CC0, sources in IMPLEMENTATION.md).
 
-Animations respect the system Reduce Motion setting.
+Animations respect the system Reduce Motion setting. Sound follows the silent switch and can be muted with the speaker button at the top right.
 
 For animation timings, data fields and build notes, see [IMPLEMENTATION.md](IMPLEMENTATION.md).

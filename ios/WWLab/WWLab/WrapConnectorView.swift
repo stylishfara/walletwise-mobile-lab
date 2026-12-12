@@ -85,6 +85,13 @@ struct WrapConnectorView: View {
         }
         .contentShape(Rectangle())
         .onTapGesture(perform: onNext)
+        .soundCue(.pop, at: 0.15, volume: 0.8) // "You" appears
+        .soundCue(.pop, at: 0.6, volume: 0.55)
+        .soundCue(.pop, at: 0.68, volume: 0.55)
+        .soundCue(.pop, at: 0.76, volume: 0.55)
+        .soundCue(.pop, at: 0.84, volume: 0.55)
+        .soundCue(.pop, at: 0.92, volume: 0.55)
+        .soundCue(.pop, at: 1.05, volume: 0.8) // top contact
         .task {
             shown = true
             try? await Task.sleep(for: .seconds(1.6))

@@ -93,6 +93,7 @@ struct WrapBiggestMoveView: View {
         }
         .contentShape(Rectangle())
         .onTapGesture(perform: onNext)
+        .soundCue(.page, at: 0.15) // note tips in
         .task {
             shown = true
             if reduceMotion {

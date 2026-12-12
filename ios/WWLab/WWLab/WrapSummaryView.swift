@@ -79,6 +79,7 @@ struct WrapSummaryView: View {
             .ignoresSafeArea()
         }
         .preferredColorScheme(.dark)
+        .soundCue(.sparkle, at: 0.15, volume: 0.7) // finale
         .task {
             shareImage = renderShareCard()
             withAnimation(.smooth(duration: 0.6)) { appeared = true }
@@ -227,6 +228,7 @@ struct WrapFlipCard: View {
             .gesture(drag)
             .onTapGesture { settle(at: angle + 180) }
             .sensoryFeedback(.impact(weight: .light), trigger: showingBack)
+            .onChange(of: showingBack) { WrapSound.shared.play(.flip) }
             .accessibilityElement(children: .combine)
             .accessibilityAddTraits(.isButton)
             .accessibilityHint("Flips the card")

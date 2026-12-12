@@ -52,6 +52,7 @@ struct WrapTopPersonView: View {
         }
         .contentShape(Rectangle())
         .onTapGesture(perform: onNext)
+        .soundCue(.pop, at: 0.15) // avatar pops in
         .task {
             shown = true
             try? await Task.sleep(for: .seconds(0.9))

@@ -67,6 +67,7 @@ struct WrapBusiestMonthView: View {
         }
         .contentShape(Rectangle())
         .onTapGesture(perform: onNext)
+        .soundCue(.ping, at: 0.85) // December peaks
         .task { shown = true }
     }
 

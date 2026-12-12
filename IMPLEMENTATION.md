@@ -309,7 +309,73 @@ All illustrations and icons are in `ios/WWLab/WWLab/Assets.xcassets`, exported f
 
 ## 7. Sound
 
-Sound design is being prepared separately and will be added to this guide. The animations are timed so sound cues can sit on their key moments. Examples: the plane landing, the coins hitting, Saturday lighting up, December peaking, the flame igniting, the trophy landing and the card flipping.
+The prototype plays short sound effects on each screen's main moment, plus a quiet music bed. The reference code is `WrapSound.swift`, and the sound files are in `ios/WWLab/WWLab/Sounds/`.
+
+### Rules
+- **Audio session:** `.ambient`. Sound obeys the silent switch and mixes with the user's own music, never stopping it.
+- **Mute button:** a speaker icon at the top right (Figma x 336, level with the close button) mutes all Wrap sound. The choice is remembered. Haptics keep working when muted.
+- **Restraint:** one sound per screen on its main "landing" moment, not on every reveal. The screen-change swish is very quiet.
+- **VoiceOver:** the music bed, the swish and the ticks are skipped, and other effects play at half volume, so nothing talks over speech.
+- **Music bed:** starts with a 1.2 s fade-in when the Wrap opens and fades out (0.4 s) when it closes. It doesn't start if the user is already playing audio (`secondaryAudioShouldBeSilencedHint`).
+- **Preloading:** every sound is loaded when the Wrap opens, so there's no delay on first play. A repeat of the same sound within 60 ms is ignored.
+- **Pairing:** sounds fire on the same frame as their haptic and visual landing.
+
+### Files
+- **Effects:** mono, 48 kHz, 16-bit `.caf`.
+  - Low rumble below 120 Hz is removed (phone speakers can't play it).
+  - Each is trimmed to 1.6 s or less with a soft fade-out.
+  - All are normalised to the same loudness, about −20 dB RMS.
+- **Mix:** relative levels are set in code (`WrapSound.level(for:)`), not baked into the files:
+  | Tier | Sounds | Volume |
+  |---|---|---|
+  | Hero | chime, shimmer, ignite | 0.8 |
+  | Reveal | night, ding, coins, whoosh, flip, page, sparkle | 0.55 |
+  | Light | pop, ping | 0.4 |
+  | Tick | tick | 0.3 |
+  | Screen-change swish | swipe | 0.22 |
+- **Music bed:** stereo AAC `.m4a`, loudness-normalised to −20 LUFS, looped, played at 0.18.
+
+### Cue map
+| Screen | Moment | Sound | Time (s) |
+|---|---|---|---|
+| Every screen change | Slide | `swipe` | on change |
+| 1 Intro | Logo and "2026 WRAP" rise | `shimmer` | 0.25 |
+| 2 Transactions | Plane swirls in | `whoosh` | 0.05 |
+| 3 Money moved | In bar, Out bar | `pop` (0.7, 0.6) | 0.3, 0.5 |
+| 4 Top category | Coins land | `coins` | 0.45 |
+| 5 Biggest move | Note tips in | `page` | 0.15 |
+| 6 Top person | Avatar pops in | `pop` | 0.15 |
+| 7 Busiest month | December peaks | `ping` | 0.85 |
+| 8 Habit | Highlight steps Mon–Fri, then Saturday lights | `tick` ×5, slightly louder each step, then `ding` | 0.95 → 1.75 |
+| 9 Patterns | Moon rises | `night` | 0.3 |
+| 10 Rewards | Flame ignites | `ignite` | 0.05 |
+| 11 Planner | Planner stands up | `page` | 0.4 |
+| 12 Connector | "You", then each contact, then Ademola | `pop` | 0.15, 0.6–0.92, 1.05 |
+| 13 Milestones | Trophy lands, then shine | `chime`, `sparkle` (0.6) | 0.45, 0.9 |
+| 14 Summary | Arrival, then each card flip | `sparkle` (0.7), `flip` | 0.15, on flip |
+
+### Sources and licence
+Every sound is **CC0 (public domain)** from Freesound: free for commercial use, no attribution required. Before release, download the **original** files (a free Freesound login is needed) and reprocess them as described above. The prototype uses Freesound's high-quality MP3 previews.
+
+| File | Freesound sound | Author |
+|---|---|---|
+| `swipe` | [UI Hover Micro Swish](https://freesound.org/people/Qvantor/sounds/878248/) | Qvantor |
+| `shimmer` | [Shine Chime](https://freesound.org/people/Qvantor/sounds/879797/) | Qvantor |
+| `whoosh` | [Whoosh #1](https://freesound.org/people/Kinoton/sounds/427823/) | Kinoton |
+| `coins` | [coins-falling-013](https://freesound.org/people/Gerent/sounds/558992/) | Gerent |
+| `tick` | [UI Click Soft Tap](https://freesound.org/people/Qvantor/sounds/878237/) | Qvantor |
+| `pop` | [UI Bubble Pop](https://freesound.org/people/Qvantor/sounds/878245/) | Qvantor |
+| `ding` | [Notification Ding](https://freesound.org/people/Qvantor/sounds/879783/) | Qvantor |
+| `ping` | [UI Hover Glass Ping](https://freesound.org/people/Qvantor/sounds/878247/) | Qvantor |
+| `night` | [Celesta Chime Descending](https://freesound.org/people/Qvantor/sounds/879801/) | Qvantor |
+| `ignite` | [Torch - Ignite flame on soft](https://freesound.org/people/ldezem/sounds/386385/) | ldezem |
+| `chime` | [Success Vibraphone Triad](https://freesound.org/people/Qvantor/sounds/878602/) | Qvantor |
+| `sparkle` | [Gem Sparkle](https://freesound.org/people/Qvantor/sounds/878614/) | Qvantor |
+| `flip` | [flipCard.wav](https://freesound.org/people/Splashdust/sounds/84322/) | Splashdust |
+| `page` | [Paper_Flip_01](https://freesound.org/people/Rookster/sounds/615337/) | Rookster |
+| `bed` | [Calm Ambient Piano Loop](https://freesound.org/people/Jadis0x/sounds/832628/) | Jadis0x |
+
+Most of the effects come from one designer's library (Qvantor), so they share one soft, synthesised character.
 
 ---
 
@@ -319,5 +385,6 @@ Sound design is being prepared separately and will be added to this guide. The a
 - [ ] Swipe, tap and close work, and the Summary card flips without changing screens.
 - [ ] Reduce Motion: no movement, only fades; numbers show their final value.
 - [ ] VoiceOver reads each screen's text and the progress ("Screen 3 of 14").
+- [ ] Sound: silent switch silences it, the mute button works and is remembered, the user's own music keeps playing, levels sound even on the iPhone speaker at 50% volume.
 - [ ] Real data in place, including long names and large numbers.
 - [ ] One personality screen per customer, matching the Summary.

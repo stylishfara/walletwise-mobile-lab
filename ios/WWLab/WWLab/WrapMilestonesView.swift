@@ -90,6 +90,8 @@ struct WrapMilestonesView: View {
         }
         .contentShape(Rectangle())
         .onTapGesture(perform: onNext)
+        .soundCue(.chime, at: 0.45) // trophy lands
+        .soundCue(.sparkle, at: 0.9, volume: 0.6) // shine sweeps
         .task {
             shown = true
             try? await Task.sleep(for: .seconds(0.85))
