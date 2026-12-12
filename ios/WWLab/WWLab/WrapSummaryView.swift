@@ -2,7 +2,7 @@ import SwiftUI
 
 /// 2026 Wrap, "13 · Summary". Figma node 6412:165984 (390 × 844).
 struct WrapSummaryView: View {
-    /// Placeholder figures from the Figma frame; swap for the user's real wrap data.
+    /// Placeholder figures from the Figma frame; swap for each customer's real wrap data.
     var stats: [WrapStat] = [
         .init(value: "103", label: "Number of transactions"),
         .init(value: "Transfer", label: "Top category"),
@@ -41,7 +41,7 @@ struct WrapSummaryView: View {
 
             // Front title from node 6412:167030, back title from node 6412:165984. Card top stays at y 168 in both.
             ZStack(alignment: .top) {
-                // Figma says "My year at Mercor." (leftover copy); replaced at the user's request.
+                // Replaces the frame's leftover placeholder title.
                 title("My 2026 with WalletWise").opacity(showingBack ? 0 : 1)
                 title("Share your year and keep growing with WalletWise in 2027").opacity(showingBack ? 1 : 0)
             }
@@ -231,13 +231,6 @@ struct WrapFlipCard: View {
             .accessibilityAddTraits(.isButton)
             .accessibilityHint("Flips the card")
             .accessibilityAction { settle(at: angle + 180) }
-            .onAppear {
-                // Lab hook: launch with `-wrapAngle 30` to freeze the card mid-turn for screenshots.
-                let args = ProcessInfo.processInfo.arguments
-                if let i = args.firstIndex(of: "-wrapAngle"), i + 1 < args.count, let a = Double(args[i + 1]) {
-                    angle = a
-                }
-            }
     }
 
     private var drag: some Gesture {

@@ -29,7 +29,7 @@ struct LabRoot: View {
     }
 }
 
-/// The Wrap screens in order. Screens 3 to 12 slot in between Transactions and Summary as they arrive.
+/// The Wrap screens in order.
 enum WrapStep: String, CaseIterable {
     case intro, transactions, moneyMoved, topCategory, biggestMove, topPerson, busiestMonth, habit, patterns, rewards, planner, connector, milestones, summary
 }
@@ -37,8 +37,15 @@ enum WrapStep: String, CaseIterable {
 /// Always opens on the Intro. Swipe up for the next screen, down for the previous one;
 /// the screen follows the finger and rubber-bands at the first and last screen.
 struct WrapFlow: View {
-    // Always the Intro. The WRAP_STEP environment variable exists only for screenshot checks run from the terminal.
-    @State private var step: WrapStep = ProcessInfo.processInfo.environment["WRAP_STEP"].flatMap(WrapStep.init(rawValue:)) ?? .intro
+    @State private var step: WrapStep = WrapFlow.firstStep
+
+    /// Always the Intro. Debug builds accept a WRAP_STEP environment variable to open one screen directly for checks.
+    private static var firstStep: WrapStep {
+        #if DEBUG
+        if let raw = ProcessInfo.processInfo.environment["WRAP_STEP"], let step = WrapStep(rawValue: raw) { return step }
+        #endif
+        return .intro
+    }
     @State private var forward = true
     @State private var dragY: CGFloat = 0
 

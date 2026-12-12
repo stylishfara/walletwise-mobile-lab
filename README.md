@@ -1,14 +1,45 @@
-# WalletWise Mobile Lab
+# WalletWise 2026 Wrap
 
-Playground for testing ideas for the WalletWise mobile app.
+A native iOS prototype of WalletWise's 2026 year-in-review ("Wrap"), built in SwiftUI from the Figma designs.
 
-- `references/`: screens to react to (screenshots, Figma exports). Name them by screen, e.g. `home-current.png`.
-- `explorations/`: one self-contained HTML mockup per idea, sized for 390 × 844.
-- `index.html`: opens every exploration side by side in phone frames. Register new ones in the `explorations` array.
+## Run it
 
-Open `index.html` in a browser to compare.
+1. Open `ios/WWLab/WWLab.xcodeproj` in Xcode.
+2. Pick an iPhone simulator (iOS 26 or later) and press Run.
 
-## Native iOS reproductions (`ios/WWLab`)
+The Wrap opens straight away on the Intro. Swipe up for the next screen and down for the previous one; tapping also moves forward. Closing it leaves a "Replay 2026 Wrap" button.
 
-SwiftUI app for seeing Figma screens 1:1 in the iOS Simulator. Current build: the 2026 Wrap flow, Intro (6412:165335) → Transactions (6412:165458) → Summary (6412:167030 / 6412:165984). It always opens on the Intro; swipe up for the next screen, down for the previous. Earlier screens (Home, Airtime and its ideas) are archived in `ios/_archive/2026-12-11/` and are not built.
-Open `ios/WWLab/WWLab.xcodeproj` in Xcode and run on an iPhone 16e (390 × 844, same frame as Figma).
+## Screens
+
+1. Intro
+2. Transactions
+3. Money moved
+4. Top category
+5. Biggest move
+6. Top person
+7. Busiest month
+8. Habit (Weekend Spender)
+9. Your patterns (Night owl)
+10. Rewards
+11. Money personality: The Planner
+12. Money personality: The Connector
+13. Milestones
+14. Summary (a card that flips with a tap or a sideways drag, plus a share button)
+
+Both money personality results are included so they can be compared. The final product would show one, chosen from the customer's data.
+
+All figures are placeholder data from the Figma frames.
+
+## Code layout (`ios/WWLab/WWLab`)
+
+- `WWLabApp.swift`: app entry and `WrapFlow`, which orders the screens and handles swiping and the progress bar.
+- `Wrap*View.swift`: one file per screen.
+- `WrapKit.swift`: shared pieces:
+  - `FigmaCanvas` and `.at()` place elements using Figma's 390 × 844 frame coordinates.
+  - `.reveal()` runs entrance animations with Figma's easing.
+  - Also here: glows, sparkles, the progress bar and the top bar.
+- `Theme.swift`: colours, fonts and font registration.
+- `Fonts/`: Inter and Unbounded (SIL Open Font License).
+- `Assets.xcassets`: illustrations and icons exported from Figma.
+
+Animations respect the system Reduce Motion setting.

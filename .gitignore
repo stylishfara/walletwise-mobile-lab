@@ -6,3 +6,7 @@ ios/WWLab/build/
 DerivedData/
 xcuserdata/
 *.xcuserstate
+
+# Internal working notes (kept locally)
+LEARNINGS.md
+INTERFACE.md

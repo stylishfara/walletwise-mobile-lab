@@ -50,7 +50,7 @@ private struct Reveal: ViewModifier {
 }
 
 /// How far the close button and small logo sit below their Figma spot (y 58 / 62),
-/// to leave room under the progress bar. Requested by the user; not in Figma.
+/// to leave room under the progress bar (a deliberate change from Figma).
 let wrapChromeDrop: CGFloat = 8
 
 /// The white X at Figma (20, 58 + drop), with a 44pt hit area. Closes the whole Wrap.
