@@ -377,6 +377,28 @@ Every sound is **CC0 (public domain)** from Freesound: free for commercial use, 
 
 Most of the effects come from one designer's library (Qvantor), so they share one soft, synthesised character.
 
+### Recording a demo video with sound
+Simulator screen recordings (DeviceHub, or `xcrun simctl io <device> recordVideo`) capture **video only, never app audio**. To make a demo video with sound, record the screen and mix the soundtrack in afterwards.
+
+Debug builds of the prototype have three test switches, passed as environment variables. Release builds ignore them.
+
+| Variable | Effect |
+|---|---|
+| `WRAP_STEP=<screen>` | Opens one screen directly, e.g. `rewards`, `summary` |
+| `WRAP_AUTOPLAY=<seconds>` | Advances through every screen on its own, holding each for that many seconds (Habit and Connector get 0.8 s extra). The Summary card flips over and back. |
+| `WRAP_SOUNDLOG=1` | Prints every sound as it plays: `WRAPSOUND <file> <volume> <unix time>` |
+
+1. **Start recording:** `xcrun simctl io <device> recordVideo --codec=h264 video.mp4`, and note when it prints "Recording started".
+2. **Launch the app:** `SIMCTL_CHILD_WRAP_AUTOPLAY=4.3 SIMCTL_CHILD_WRAP_SOUNDLOG=1 xcrun simctl launch --console <device> com.walletwise.wwlab > app.log`
+3. **Stop recording** with Ctrl-C once the Summary has flipped back.
+4. **Mix the soundtrack.** For each `WRAPSOUND` line:
+   - Subtract the recording's start time to get its offset.
+   - Place that file from `Sounds/` at that offset, at the logged volume. With ffmpeg, use `adelay`, then `amix` with `normalize=0`.
+   - Loop `bed.m4a` underneath from its logged time.
+5. **Normalise for sharing:** about −16 LUFS (`loudnorm=I=-16:TP=-1.5`).
+
+If the recording is silent, check the speaker button. A muted state is remembered between launches.
+
 ---
 
 ## 8. Checklist before release
