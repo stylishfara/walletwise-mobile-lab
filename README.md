@@ -43,3 +43,5 @@ All figures are placeholder data from the Figma frames.
 - `Assets.xcassets`: illustrations and icons exported from Figma.
 
 Animations respect the system Reduce Motion setting.
+
+For animation timings, data fields and build notes, see [IMPLEMENTATION.md](IMPLEMENTATION.md).
