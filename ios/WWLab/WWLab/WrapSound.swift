@@ -59,6 +59,7 @@ final class WrapSound {
         bed.volume = 0
         bed.play()
         bed.setVolume(Self.bedLevel, fadeDuration: 1.2)
+        Self.log("bed", Self.bedLevel)
     }
 
     /// Fades everything out. Call when the Wrap closes.
@@ -94,6 +95,17 @@ final class WrapSound {
         player.currentTime = 0
         player.volume = Self.level(for: cue) * volume * (voiceOver ? 0.5 : 1)
         player.play()
+        Self.log(cue.rawValue, player.volume)
+    }
+
+    /// Debug builds only: with WRAP_SOUNDLOG set, prints each sound with a wall-clock time, so a screen
+    /// recording (which carries no app audio) can have the soundtrack mixed back in at the right moments.
+    private static func log(_ name: String, _ volume: Float) {
+        #if DEBUG
+        guard ProcessInfo.processInfo.environment["WRAP_SOUNDLOG"] != nil else { return }
+        print("WRAPSOUND \(name) \(volume) \(Date().timeIntervalSince1970)")
+        fflush(stdout)
+        #endif
     }
 
     /// Mix. Hero moments (one or two in the story) sit highest, reveals in the middle, ticks and the swipe lowest.

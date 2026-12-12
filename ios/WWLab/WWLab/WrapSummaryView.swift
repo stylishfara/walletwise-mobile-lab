@@ -233,6 +233,16 @@ struct WrapFlipCard: View {
             .accessibilityAddTraits(.isButton)
             .accessibilityHint("Flips the card")
             .accessibilityAction { settle(at: angle + 180) }
+            #if DEBUG
+            // Debug builds only: during WRAP_AUTOPLAY recordings, flip to the back and back again.
+            .task {
+                guard ProcessInfo.processInfo.environment["WRAP_AUTOPLAY"] != nil else { return }
+                try? await Task.sleep(for: .seconds(2.2))
+                settle(at: angle + 180)
+                try? await Task.sleep(for: .seconds(2.6))
+                settle(at: angle + 180)
+            }
+            #endif
     }
 
     private var drag: some Gesture {

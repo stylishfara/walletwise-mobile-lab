@@ -83,6 +83,16 @@ struct WrapFlow: View {
             WrapSound.shared.startBed()
         }
         .onDisappear { WrapSound.shared.stop() }
+        #if DEBUG
+        // Debug builds only: WRAP_AUTOPLAY=<seconds> advances through every screen on its own, for screen recordings.
+        .task {
+            guard let raw = ProcessInfo.processInfo.environment["WRAP_AUTOPLAY"], let hold = Double(raw) else { return }
+            while hasNext {
+                try? await Task.sleep(for: .seconds(step == .habit || step == .connector ? hold + 0.8 : hold))
+                next()
+            }
+        }
+        #endif
         .preferredColorScheme(.dark)
     }
 
